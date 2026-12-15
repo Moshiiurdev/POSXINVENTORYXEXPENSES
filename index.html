@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Auditrack</title>
+<meta name="claude:search" content="Auditrack is a multi-business point-of-sale system. Each business registers its own private workspace, then manages sales checkout, products, inventory, recipes, suppliers, expenses, customers, employees, reports and audit logs. Clean admin dashboard layout with a dark sidebar. Similar to Square or Loyverse.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+
+<!-- ============ SIGN IN / REGISTER ============ -->
+<div id="auth" class="au" hidden>
+  <div class="hero">
+    <div class="logo"><b>A</b> Auditrack</div>
+    <div id="hin">
+      <h2> Track It. Audit It. Grow It.</h2>
+      <p>Sign in to your workspace to manage sales, stock and staff.</p>
+      <ul>
+        <li>A separate, private workspace for each business</li>
+        <li>Admin, cashier and inventory staff roles</li>
+        <li>Recipe-based stock deduction at checkout</li>
+        <li>Profit and loss reports with daily cash reconciliation</li>
+      </ul>
+    </div>
+    <div id="hup" hidden>
+      <h2>Open your business account and start selling today.</h2>
+      <p>Enter the license key you received with your purchase to create your private workspace. It takes about a minute.</p>
+      <ul>
+        <li>One license key activates one business, with unlimited staff accounts</li>
+        <li>Invite your team and choose what each person can see</li>
+        <li>Your records stay separate from every other business</li>
+      </ul>
+    </div>
+  </div>
+  <div class="fm"><div class="fi">
+    <div class="tabs">
+      <button data-a="tab" data-i="in" class="on">Sign in</button>
+      <button data-a="tab" data-i="up">Register business</button>
+    </div>
+    <section id="fin">
+      <label>Email</label><input id="le" type="email">
+      <label>Password</label><input id="lp" type="password">
+      <div class="err"></div>
+      <button class="btn p" data-a="li">Sign in</button>
+    </section>
+    <section id="fup" hidden>
+      <label>License key</label><input id="rk" class="key" placeholder="AUDT-XXXX-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="40">
+      <label>Business name</label><input id="rn">
+      <label>Business category</label>
+      <select id="rc"><option>Retail store</option><option>Restaurant / café</option><option>Grocery</option><option>Pharmacy</option><option>Salon / spa</option><option>Other</option></select>
+      <div id="rox" hidden><label>Please specify your business type</label><input id="rot" maxlength="40" placeholder="e.g. Bakery, Hardware store"></div>
+      <label>Owner name</label><input id="ro">
+      <label>Email</label><input id="re" type="email">
+      <label>Password (6+ characters)</label><input id="rp" type="password">
+      <div class="err"></div>
+      <button class="btn p" data-a="rg">Create business account</button>
+    </section>
+    <p class="mu note">Your business data is stored securely on the server and kept separate from every other business.</p>
+  </div></div>
+</div>
+
+<!-- ============ APP SHELL ============ -->
+<div id="app" class="app" hidden>
+  <aside class="sb">
+  <button class="tg" data-a="tg" aria-label="Collapse sidebar" aria-expanded="true" title="Toggle sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  <div class="sbi">
+    <div class="bh"><b class="av" id="bav">A</b><div class="bt2"><strong id="bn"></strong><small id="bt"></small></div></div>
+    <nav>
+      <a data-a="nav" data-i="dashboard" title="Dashboard"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Dashboard</span></a>
+      <a data-a="nav" data-i="pos" title="POS"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>POS</span></a>
+      <a data-a="nav" data-i="sales" title="Transactions"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Transactions</span></a>
+      <a data-a="nav" data-i="products" title="Products"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>Products</span></a>
+      <a data-a="nav" data-i="inventory" title="Inventory"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5z"/><path d="M2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>Inventory</span><i class="bd" id="lowb" hidden></i></a>
+      <a data-a="nav" data-i="recipes" title="Recipes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>Recipes</span></a>
+      <a data-a="nav" data-i="suppliers" title="Suppliers"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 6h13v10H1zM14 9h4l3 3v4h-7"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/></svg><span>Suppliers</span></a>
+      <a data-a="nav" data-i="po" title="Purchase Orders"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/></svg><span>Purchase Orders</span></a>
+      <a data-a="nav" data-i="expenses" title="Expenses"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/></svg><span>Expenses</span><i class="bd" id="exb" hidden></i></a>
+      <a data-a="nav" data-i="customers" title="Customers"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.4A6.5 6.5 0 0 1 21.5 20"/></svg><span>Customers</span></a>
+      <a data-a="nav" data-i="employees" title="Employees"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 17a3 3 0 0 1 6 0M14 10h4M14 14h4"/></svg><span>Employees</span></a>
+      <a data-a="nav" data-i="reports" title="Reports"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V11M12 21V4M19 21v-7"/></svg><span>Reports</span></a>
+      <a data-a="nav" data-i="settings" title="Settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/></svg><span>Settings</span></a>
+      <a data-a="nav" data-i="logs" title="Audit Logs"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Audit Logs</span></a>
+    </nav>
+    <div class="sf">
+      <button class="nb" data-a="th" title="Theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" style="fill:currentColor"/></svg><span>Theme</span></button>
+      <button class="nb out" data-a="so" title="Sign out"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Sign out</span></button>
+    </div>
+  </div>
+</aside>
+  <main>
+    <header>
+      <h1 id="ttl"></h1>
+      <div class="r"><span class="who" id="who"></span></div>
+    </header>
+    <section id="v"></section>
+  </main>
+</div>
+<div id="md"></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- ============ SCREENS (cloned by app.js) ============ -->
+<template id="t-dashboard">
+  <div class="kp">
+    <div class="card"><span>Today’s sales</span><b data-f="today"></b></div>
+    <div class="card"><span>Net sales</span><b data-f="net"></b></div>
+    <div class="card"><span>Expenses</span><b data-f="ex"></b></div>
+    <div class="card"><span>Net profit</span><b data-f="profit"></b></div>
+  </div>
+  <div class="g2">
+    <div class="card"><h3>Sales, last 7 days</h3><div class="bars" id="bars"></div></div>
+    <div class="card"><h3>Low-stock alerts</h3><div id="low"></div></div>
+  </div>
+  <h3>Recent transactions</h3>
+  <div class="tw"><table><thead><tr><th>Receipt</th><th>Date</th><th>Cashier</th><th>Payment</th><th>Total</th></tr></thead><tbody data-rows="recent"></tbody></table></div>
+</template>
+
+<template id="t-pos">
+  <div class="pos">
+    <div>
+      <input id="q" placeholder="Search products, or scan a barcode and press Enter">
+      <div id="cats" class="chips"></div>
+      <div id="grid" class="pg"></div>
+    </div>
+    <div class="card cart">
+      <h3>Current order</h3>
+      <div id="lines"></div>
+      <label>Customer</label><select id="cu"><option value="">Walk-in customer</option></select>
+      <label>Discount (%)</label><input id="dc" type="number" min="0" max="100">
+      <div class="seg"><button data-a="pm" data-i="Cash">Cash</button><button data-a="pm" data-i="Card">Card</button><button data-a="pm" data-i="E-Wallet">E-Wallet</button></div>
+      <div id="cashbox"><label>Cash received</label><input id="ct" type="number" step="0.01"></div>
+      <hr>
+      <div class="ln"><span>Subtotal</span><span data-f="sub"></span></div>
+      <div class="ln"><span>Discount (<span data-f="dp"></span>%)</span><span data-f="disc"></span></div>
+      <div class="ln"><span>Tax (<span data-f="tr"></span>%)</span><span data-f="tax"></span></div>
+      <div class="ln tot"><span>Total</span><span data-f="total"></span></div>
+      <div class="ln" id="chgrow" hidden><span>Change due</span><b data-f="chg"></b></div>
+      <button class="btn p lg" data-a="co">Charge</button>
+    </div>
+  </div>
+</template>
+
+<template id="t-reports">
+  <div class="kp">
+    <div class="card"><span>Net sales</span><b data-f="net"></b></div>
+    <div class="card"><span>Cost of goods</span><b data-f="cogs"></b></div>
+    <div class="card"><span>Gross profit</span><b data-f="gross"></b></div>
+    <div class="card"><span>Expenses</span><b data-f="ex"></b></div>
+    <div class="card"><span>Net profit</span><b data-f="profit"></b></div>
+    <div class="card"><span>Inventory value</span><b data-f="invv"></b></div>
+  </div>
+  <div class="g2">
+    <div><h3>Top products</h3><div class="tw"><table><thead><tr><th>Product</th><th>Revenue</th></tr></thead><tbody data-rows="top"></tbody></table></div></div>
+    <div><h3>Sales by payment method</h3><div class="tw"><table><thead><tr><th>Method</th><th>Total</th></tr></thead><tbody data-rows="pay"></tbody></table></div></div>
+    <div><h3>Expenses by category</h3><div class="tw"><table><thead><tr><th>Category</th><th>Total</th></tr></thead><tbody data-rows="cat"></tbody></table></div></div>
+    <div class="card">
+      <h3>Daily cash reconciliation</h3>
+      <p class="mu">Expected from today’s cash sales: <b data-f="cash"></b></p>
+      <label>Cash counted in drawer</label><input id="cc" type="number" step="0.01">
+      <p id="rr"></p>
+      <button class="btn p" data-a="rc">Save reconciliation</button>
+    </div>
+  </div>
+</template>
+
+<template id="t-settings">
+  <div class="card narrow">
+    <h3>Business information</h3>
+    <label>Business name</label><input id="sn">
+    <label>Category</label><select id="sc"></select>
+    <div id="sox" hidden><label>Please specify your business type</label><input id="sot" maxlength="40"></div>
+    <label>Currency symbol</label><input id="sr">
+    <label>Tax rate (%)</label><input id="stx" type="number">
+    <label>Default discount (%)</label><input id="sd" type="number">
+    <label>Receipt footer</label><input id="sf">
+    <div class="r mt"><button class="btn p" data-a="ss">Save settings</button><span id="okm" class="mu" hidden>Saved.</span></div>
+  </div>
+</template>
+
+<template id="t-mod">
+  <div id="pre"></div>
+  <div class="tb"><input id="sq" placeholder="Search…"><button class="btn p" data-a="new" id="addb">+ Add new</button></div>
+  <div id="mt"></div>
+</template>
+
+<template id="t-stock">
+  <h3>Stock levels</h3>
+  <div class="tw"><table><thead><tr><th>Product</th><th>In stock</th><th>Status</th></tr></thead><tbody data-rows="stock"></tbody></table></div>
+  <h3>Movements</h3>
+</template>
+
+<template id="t-exmon">
+  <div class="xh"><h3>Expense monitoring</h3><div class="r"><select id="xp" class="xs" aria-label="Period"><option value="month">This month</option><option value="last">Last month</option><option value="30">Last 30 days</option><option value="year">This year</option><option value="all">All time</option></select><button class="btn" data-a="bd">Set budgets</button></div></div>
+  <div id="xal" class="alert" hidden></div>
+  <div class="kp">
+    <div class="card"><span>Total spent</span><b data-f="x_total"></b><small data-f="x_cmp"></small></div>
+    <div class="card"><span>Daily average</span><b data-f="x_avg"></b><small>Per day in this period</small></div>
+    <div class="card"><span>Share of net sales</span><b data-f="x_pct"></b><small>Expenses ÷ net sales</small></div>
+    <div class="card"><span>Biggest category</span><b data-f="x_top"></b><small data-f="x_topv"></small></div>
+  </div>
+  <div class="g2">
+    <div class="card"><h3>Monthly budgets (this month)</h3><div id="xb"></div></div>
+    <div class="card"><h3>Spending by category</h3><div id="xc"></div></div>
+  </div>
+  <div class="card"><h3>Last 6 months</h3><div class="bars" id="xt"></div></div>
+  <h3 class="xl">Expense list</h3>
+</template>
+
+<!-- ============ POP-UPS ============ -->
+<template id="t-budget">
+  <h3>Monthly budgets</h3>
+  <p class="mu">Set a spending limit per category for each month. You will see a warning at 80% and when a limit is passed. Leave a box empty for no limit.</p>
+  <div id="bf"></div>
+  <div class="r end mt"><button class="btn" data-a="x">Cancel</button><button class="btn p" data-a="bs">Save budgets</button></div>
+</template>
+
+<template id="t-form">
+  <h3><span id="fadd">Add</span><span id="fed">Edit</span> · <span id="ft"></span></h3>
+  <div id="ff"></div>
+  <div class="err" id="er"></div>
+  <div class="r end"><button class="btn" data-a="x">Cancel</button><button class="btn p" data-a="sv">Save</button></div>
+</template>
+
+<template id="t-logout">
+  <div class="ctr"><div class="lic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></div>
+    <h3>Sign out?</h3>
+    <p class="mu">You will be signed out of <b data-f="biz"></b>. Any order still in the cart will be cleared.</p></div>
+  <div class="r end mt"><button class="btn" data-a="x">Stay signed in</button><button class="btn d" data-a="so2">Sign out</button></div>
+</template>
+
+<template id="t-rcpt">
+  <div class="ctr"><h3 data-f="biz"></h3>
+    <p class="mu"><span data-f="no"></span> · <span data-f="date"></span><br>Cashier: <span data-f="by"></span><span id="rcu"><br>Customer: <span data-f="cust"></span></span></p></div>
+  <hr class="dash">
+  <div id="ritems"></div>
+  <hr class="dash">
+  <div class="ln"><span>Subtotal</span><span data-f="sub"></span></div>
+  <div class="ln"><span>Discount</span><span data-f="disc"></span></div>
+  <div class="ln"><span>Tax</span><span data-f="tax"></span></div>
+  <div class="ln b"><span>Total</span><span data-f="total"></span></div>
+  <div class="ln"><span>Paid by</span><span data-f="pay"></span></div>
+  <p class="mu ctr foot" data-f="foot"></p>
+  <button class="btn p lg" data-a="x">Done</button>
+</template>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body></html>
